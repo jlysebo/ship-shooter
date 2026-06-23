@@ -4,19 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <title>Shooter</title>
-    <style>
+    <!-- <style>
         canvas {
             background: #eee;
             display: block;
             margin: 0 auto;
         }
-    </style>
+        </style> -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div class="split left">
-        <div class="title">Ship-Shooter</div>
+    <div class="canvas-wrapper">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- <div class="title">Ship-Shooter</div>
         <div class="how-to-play" id="how-to-play">
             <h3>How to Play:</h3>
             <ul>
@@ -26,50 +28,50 @@
                 <li>Avoid enemy ships and their missiles.</li>
                 <li>Press E to use ability.</li>
             </ul>
-        </div>
-        <div class="upgrade-container" style="visibility:hidden;" id="upgrade-container">
-            <p>Upgrades:</p>
-            <div id="stats-container"></div>
-        </div>
-        <div class="info-container" style="visibility:hidden;" id="info-container">
-            <div id="stats-container">
+        </div> -->
+        <div class="ui-layer">
+
+            <div class="upgrade-container" style="visibility:hidden;" id="upgrade-container">
+                <p>Upgrades:</p>
+                <div id="stats-container"></div>
             </div>
-            <div class="grid-container">
-                <div class="grid-item">
-                    <img src="assets/sprites/heart.png" alt="Health" class="icon"></img>
-                    <span id="health-value">0</span>
+            <div class="info-container" style="visibility:hidden;" id="info-container">
+                <div id="stats-container">
                 </div>
-                <div class="grid-item">
-                    <img src="assets/sprites/missile.png" alt="Missile" class="icon"></img>
-                    <span id="ammo-value">0</span>
-                </div>
-                <div class="grid-item">
-                    <img src="assets/sprites/coin1.png" alt="Coins" class="icon"></img>
-                    <span id="coin-value">0</span>
-                </div>
-                <div class="grid-item">
-                    <img src="assets/sprites/skull.png" alt="Kills" class="icon"></img>
-                    <span id="kills-value">0</span>
-                </div>
-                <div class="grid-item">
-                    <img src="assets/sprites/shield.png" alt="Ability" class="icon"></img>
-                    <span id="ability-status">Ready</span>
-                </div>
-                <div class="grid-item">
+                <div class="grid-container">
+                    <div class="grid-item">
+                        <img src="assets/sprites/heart.png" alt="Health" class="icon"></img>
+                        <span id="health-value">0</span>
+                    </div>
+                    <div class="grid-item">
+                        <img src="assets/sprites/missile.png" alt="Missile" class="icon"></img>
+                        <span id="ammo-value">0</span>
+                    </div>
+                    <div class="grid-item">
+                        <img src="assets/sprites/coin1.png" alt="Coins" class="icon"></img>
+                        <span id="coin-value">0</span>
+                    </div>
+                    <div class="grid-item">
+                        <img src="assets/sprites/skull.png" alt="Kills" class="icon"></img>
+                        <span id="kills-value">0</span>
+                    </div>
+                    <div class="grid-item">
+                        <img src="assets/sprites/shield.png" alt="Ability" class="icon"></img>
+                        <span id="ability-status">Ready</span>
+                    </div>
+                    <div class="grid-item">
                     <img src="assets/sprites/cannon.png" alt="Weapon" class="icon"></img>
                     <span id="weapon-status">Cannon</span>
                 </div>
             </div>
             <p id="info"></p>
         </div>
-
-    </div>
-    <div class="split right">
-        <canvas id="gameCanvas" width="650" height="650"></canvas>
-        <div class="button-container" id="button-container">
-            <button id="start-button">Start New Game</button>
-            <button id="continue-button" style="visibility: hidden;">Continue Game</button>
+            <div class="button-container" id="button-container">
+                <button id="start-button">Start New Game</button>
+                <button id="continue-button" style="visibility: hidden;">Continue Game</button>
+            </div>
         </div>
+
         <img id="jolle" src="assets/sprites/jolle.png" style="display:none;"></img>
         <img id="enemyJolle" src="assets/sprites/enemyJolle.png" style="display:none;"></img>
         <img id="cannon" src="assets/sprites/cannon.png" style="display:none;"></img>
@@ -95,11 +97,13 @@
         <img id="mini_shield" src="assets/sprites/mini_shield.png" style="display:none;"></img>
         <img id="miniShieldAura" src="assets/sprites/miniShieldAura.png" style="display:none;"></img>
         <img id="helicopter" src="assets/sprites/helicopter.png" style="display:none;"></img>
-        <img id="seashore_side_bigger" src="assets/sprites/seashore_side_bigger.png" class="pixel" style="display:none;"></img>
-        <img id="seashore_corner_bigger" src="assets/sprites/seashore_corner_bigger.png" class="pixel" style="display:none;"></img>
+        <img id="seashore_side_bigger" src="assets/sprites/seashore_side_bigger.png" class="pixel"
+            style="display:none;"></img>
+        <img id="seashore_corner_bigger" src="assets/sprites/seashore_corner_bigger.png" class="pixel"
+            style="display:none;"></img>
         <img id="waves_bigger" src="assets/sprites/waves_bigger.png" class="pixel" style="display:none;"></img>
+        <script type="module" src="game.js"></script>
     </div>
-    <script type="module" src="game.js"></script>
 </body>
 
 </html>
