@@ -41,8 +41,7 @@ function drawCanvas() {
             drawRotatedImage(wavesImg, flooredVisualXY({x: i, y: k}), 0);
         }
     }
-    /*
-    */
+
     drawRotatedImage(playerImg, visualXY({ x: game.player.x, y: game.player.y }), game.player.angle);
     drawRotatedImage(cannonImg, visualXY({ x: game.player.x, y: game.player.y }), game.player.shotAngle);
     game.stats.itemList.forEach(item => {
@@ -162,6 +161,13 @@ function spawnEnemy(buffer) {
     else {
         game.enemies.push(new rib(xy[0], xy[1], randomInteger(0, 6), randomDecimal(1.3, Math.max(2.4, game.stats.level * 0.4)), enemy1Img.width, enemy1Img.height, 1, randomDecimal(-Math.PI / 8, Math.PI / 8)));
     }
+}
+
+function initialize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    Settings.window.width = canvas.width;
+    Settings.window.height = canvas.height;
 }
 
 function updateItems() {
@@ -345,7 +351,7 @@ function updateEnemies() {
 
     if (game.enemies.length <= 1) {
         for (let i = 0; i <= game.stats.level; i++) {
-            spawnEnemy(250);
+            spawnEnemy();
         }
         game.stats.level += 0.4;
     }
@@ -416,7 +422,7 @@ function updateVisualLocation() {
     let newVisualY = game.visualLocation.y + changeY;
     let margin = Settings.window.visualPadding;
     let visualPlayerPos = visualXY({ x: game.player.x, y: game.player.y });
-    if (((visualPlayerPos.x < margin) && (game.player.x > margin) && (changeX < 0)) || ((visualPlayerPos.x > Settings.window.width - margin) && (game.player.x < Settings.map.width - margin) && (changeX > 0))) {
+    if (((visualPlayerPos.x < margin + 300) && (game.player.x > margin) && (changeX < 0)) || ((visualPlayerPos.x > Settings.window.width - margin) && (game.player.x < Settings.map.width - margin) && (changeX > 0))) {
         game.visualLocation.x += changeX;
     }
     if (((visualPlayerPos.y < margin) && (game.player.y > margin) && (changeY < 0)) || ((visualPlayerPos.y > Settings.window.height - margin) && (game.player.y < Settings.map.height - margin) && (changeY > 0))) {
@@ -438,7 +444,7 @@ function gameLoop() {
     coinsLabel.textContent = game.stats.coins;
     ammoLabel.textContent = game.player.weapon.ammo;
     killsLabel.textContent = game.stats.kills;
-    info.textContent = "X: " + game.player.x + ", Y: " + game.player.y + "Visual X: " + visualXY({ x: game.player.x, y: game.player.y }).x + ", Y: " + visualXY({ x: game.player.x, y: game.player.y }).y;
+    //info.textContent = "X: " + game.player.x + ", Y: " + game.player.y + "Visual X: " + visualXY({ x: game.player.x, y: game.player.y }).x + ", Y: " + visualXY({ x: game.player.x, y: game.player.y }).y;
 
     if (keys.m && keys.o && keys.n && keys.y) {
         game.stats.coins += 1000;
@@ -488,7 +494,7 @@ const helicopterImg = document.getElementById(Settings.img.helicopter);
 
 
 
-const info = document.getElementById("info");
+//const info = document.getElementById("info");
 const statsContainer = document.getElementById('stats-container');
 const startButton = document.getElementById("start-button");
 const continueButton = document.getElementById("continue-button");
@@ -504,6 +510,7 @@ var startButtonValid = true;
 
 // continue with same player, but new game
 function continueGame() {
+    initialize();
     game.player.hitPoints = 3;
     game.player.weapon.ammo = game.player.weapon.capacity.value;
     game.enemies.length = 0;
@@ -521,6 +528,7 @@ function continueGame() {
 
 // create new player and game
 function startGame() {
+    initialize();
     const stats = new gameStats();
     game = {
         stats: stats,
@@ -539,7 +547,7 @@ function startGame() {
     game.statsDisplay.push(new statElement(game.player.ability.available));
     document.getElementById('upgrade-container').style.visibility = "visible";
     document.getElementById('info-container').style.visibility = "visible";
-    document.getElementById('how-to-play').textContent = "";
+    //document.getElementById('how-to-play').textContent = "";
     statsContainer.innerHTML = "";
     game.statsDisplay.forEach(stat => statsContainer.appendChild(stat.render()));
     console.log("started");
@@ -564,5 +572,9 @@ continueButton.addEventListener('click', () => {
         document.getElementById('button-container').style.display = "none";
         continueGame();
     }
+})
+
+window.addEventListener('resize', () => {
+    initialize();
 })
 //starts first loop
